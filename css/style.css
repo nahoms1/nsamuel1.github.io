@@ -57,7 +57,7 @@ a:hover {
 .site-header {
     background: linear-gradient(135deg, #161b22 0%, #0d1117 100%);
     border-bottom: 2px solid #1f6feb;
-    padding: 1.5rem 2rem 0 2rem;
+    padding: 1.25rem clamp(0.75rem, 3vw, 2rem);
 }
 
 .header-inner {
@@ -65,14 +65,14 @@ a:hover {
     margin-bottom: 1rem;
 }
 
-.site-title { font-size: 2rem; margin: 0; color: #58d3f7; }
+.site-title { font-size: clamp(1.5rem, 4vw, 2rem); margin: 0; color: #58d3f7; }
 
 .site-tagline { margin: 0.25rem 0 0 0; color: #8b949e; font-style: italic; }
 
 /* ---------- 3. Main Menu (CSS Grid, 7 items now) ---------- */
 .main-menu ul {
     display: grid;
-    grid-template-columns: repeat(7, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 0.5rem;
     list-style: none;
     padding: 0;
@@ -106,7 +106,7 @@ a:hover {
 .content {
     max-width: 1000px;
     margin: 2rem auto;
-    padding: 0 1.5rem;
+    padding: 0 clamp(0.75rem, 3vw, 1.5rem);
     display: flex;
     flex-direction: column;
     gap: 1.5rem;
@@ -116,7 +116,7 @@ a:hover {
     background-color: #161b22;
     border: 1px solid #30363d;
     border-radius: 8px;
-    padding: 1.5rem 1.75rem;
+    padding: clamp(1rem, 3vw, 1.75rem);
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
 }
 
@@ -241,7 +241,7 @@ figcaption {
     background-color: #161b22;
     border: 1px solid #30363d;
     border-radius: 8px;
-    padding: 1.25rem 1.5rem;
+    padding: clamp(1rem, 3vw, 1.5rem);
     transition: border-color 0.2s ease;
 }
 
@@ -256,7 +256,7 @@ figcaption {
 /* Options grid (radio + checkbox) */
 .options {
     display: grid;
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 0.5rem;
 }
 
@@ -288,9 +288,11 @@ figcaption {
 /* Fill-in-the-blank inputs */
 .fill-blank {
     display: inline-block;
-    min-width: 220px;
+    width: min(100%, 22rem);
+    min-width: 0;
+    min-height: 44px;
     padding: 0.4rem 0.6rem;
-    margin: 0 0.25rem;
+    margin: 0.35rem 0;
     border: 1px solid #30363d;
     border-bottom: 2px solid #58d3f7;
     border-radius: 4px;
@@ -382,7 +384,7 @@ figcaption {
 /* Per-question result rows */
 .result-row {
     display: grid;
-    grid-template-columns: 120px 120px 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 0.75rem;
     align-items: center;
     padding: 0.65rem 0.8rem;
@@ -400,16 +402,78 @@ figcaption {
 .result-row.incorrect .result-status { color: #f85149; }
 .result-answer { color: #c9d1d9; }
 
-/* ---------- Responsive ---------- */
-@media (max-width: 900px) {
-    .main-menu ul { grid-template-columns: repeat(4, 1fr); }
+/* Phone layout is the default. Keep long text and wide content inside cards. */
+.site-title, .card, .question, .main-menu a { overflow-wrap: anywhere; }
+
+.main-menu a, .btn, .options label {
+    min-height: 44px;
 }
 
-@media (max-width: 700px) {
-    .main-menu ul { grid-template-columns: repeat(2, 1fr); }
-    .site-title   { font-size: 1.5rem; }
-    .content      { padding: 0 1rem; }
-    .result-row   { grid-template-columns: 1fr; gap: 0.25rem; }
-    .form-actions { justify-content: stretch; }
-    .btn          { width: 100%; }
+.main-menu a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 6px;
+}
+
+:focus-visible {
+    outline: 3px solid #58d3f7;
+    outline-offset: 3px;
+}
+
+.skip-link {
+    position: absolute;
+    top: 0.5rem;
+    left: 0.5rem;
+    z-index: 1;
+    padding: 0.75rem;
+    background: #161b22;
+    transform: translateY(-150%);
+}
+
+.skip-link:focus { transform: none; }
+
+.table-scroll {
+    max-width: 100%;
+    overflow-x: auto;
+    margin-top: 0.75rem;
+}
+
+/* Preserve column and row headers by scrolling just the table when needed. */
+.table-scroll table {
+    min-width: 30rem;
+    margin-top: 0;
+    overflow-wrap: normal;
+}
+
+.figure img { display: block; margin-inline: auto; }
+
+.question-group {
+    min-inline-size: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+.question-group legend { padding: 0; }
+.timer-box { flex-wrap: wrap; gap: 0.5rem; }
+.fill-blank { font-size: 1rem; }
+.form-actions > .btn, #retake-btn { width: 100%; }
+#retake-btn { margin-top: 1rem; }
+
+/* Tablet: four menu columns and side-by-side form buttons. */
+@media (min-width: 40rem) {
+    .main-menu ul { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .form-actions > .btn, #retake-btn { width: auto; }
+    .result-row { grid-template-columns: 7rem 8rem minmax(0, 1fr); }
+}
+
+/* Desktop: all seven links fit in one row. */
+@media (min-width: 60rem) {
+    .main-menu ul { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .timer-warning { animation: none; }
+    .options label, .btn, .question { transition: none; }
 }
