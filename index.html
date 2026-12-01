@@ -8,6 +8,7 @@
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
 
     <!-- ===== Site Header with Consistent Main Menu ===== -->
     <header class="site-header">
@@ -17,7 +18,7 @@
         </div>
         <nav class="main-menu" aria-label="Main navigation">
             <ul>
-                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="index.html" class="active" aria-current="page">Home</a></li>
                 <li><a href="how-phishing-works.html">How Phishing Works</a></li>
                 <li><a href="defenses.html">Defenses</a></li>
                 <li><a href="key-concepts.html">Key Concepts</a></li>
@@ -29,7 +30,7 @@
     </header>
 
     <!-- ===== Main Content ===== -->
-    <main class="content">
+    <main id="main-content" class="content" tabindex="-1">
 
         <!-- Abstract / Intro Section -->
         <section class="card">
@@ -63,41 +64,44 @@
         <!-- Table of Contents Section -->
         <section class="card">
             <h2>Table of Contents</h2>
-            <table class="toc-table">
-                <caption>Explore the site</caption>
-                <thead>
-                    <tr>
-                        <th scope="col">Page</th>
-                        <th scope="col">Description</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td><a href="how-phishing-works.html">How Phishing Works</a></td>
-                        <td>The anatomy of an attack, common lures, and phishing variants.</td>
-                    </tr>
-                    <tr>
-                        <td><a href="defenses.html">Defenses &amp; Best Practices</a></td>
-                        <td>Technical controls, human training, and layered defense strategies.</td>
-                    </tr>
-                    <tr>
-                        <td><a href="key-concepts.html">Key Concepts</a></td>
-                        <td>Nine foundational concepts for understanding phishing.</td>
-                    </tr>
-                    <tr>
-                        <td><a href="references.html">References &amp; Resources</a></td>
-                        <td>Sources, further reading, and interactive learning tools.</td>
-                    </tr>
-                    <tr>
-                        <td><a href="quiz.html">Self-Assessment Quiz</a></td>
-                        <td>Ten-question quiz with a 10-minute timer and instant scoring.</td>
-                    </tr>
-                    <tr>
-                        <td><a href="about.html">About</a></td>
-                        <td>About the author and this class project.</td>
-                    </tr>
-                </tbody>
-            </table>
+            <!-- Wide tables scroll inside the card on small screens. -->
+            <div class="table-scroll" role="region" aria-labelledby="table-caption" tabindex="0">
+                <table class="toc-table">
+                    <caption id="table-caption">Explore the site</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">Page</th>
+                            <th scope="col">Description</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><a href="how-phishing-works.html">How Phishing Works</a></td>
+                            <td>The anatomy of an attack, common lures, and phishing variants.</td>
+                        </tr>
+                        <tr>
+                            <td><a href="defenses.html">Defenses &amp; Best Practices</a></td>
+                            <td>Technical controls, human training, and layered defense strategies.</td>
+                        </tr>
+                        <tr>
+                            <td><a href="key-concepts.html">Key Concepts</a></td>
+                            <td>Nine foundational concepts for understanding phishing.</td>
+                        </tr>
+                        <tr>
+                            <td><a href="references.html">References &amp; Resources</a></td>
+                            <td>Sources, further reading, and interactive learning tools.</td>
+                        </tr>
+                        <tr>
+                            <td><a href="quiz.html">Self-Assessment Quiz</a></td>
+                            <td>Ten-question quiz with a 10-minute timer and instant scoring.</td>
+                        </tr>
+                        <tr>
+                            <td><a href="about.html">About</a></td>
+                            <td>About the author and this class project.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
         </section>
 
     </main>

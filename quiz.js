@@ -82,7 +82,9 @@
         updateTimerDisplay();
 
         timerIntervalId = setInterval(function () {
-            remainingSeconds--;
+            // Read the clock so background tabs do not extend the quiz.
+            const elapsed = Math.floor((Date.now() - startTime) / 1000);
+            remainingSeconds = Math.max(0, QUIZ_DURATION_SECONDS - elapsed);
             updateTimerDisplay();
 
             // Visual warning when time is low
@@ -159,7 +161,7 @@
         // the full 10 minutes were consumed.
         const elapsedSeconds = fromTimer
             ? QUIZ_DURATION_SECONDS
-            : Math.floor((Date.now() - startTime) / 1000);
+            : Math.min(QUIZ_DURATION_SECONDS, Math.floor((Date.now() - startTime) / 1000));
 
         // Score calculation
         let score = 0;
@@ -205,7 +207,7 @@
 
         // Reveal the results panel and scroll to it
         resultsPanel.hidden = false;
-        resultsPanel.scrollIntoView({ behavior: "smooth", block: "start" });
+        resultsPanel.focus();
     }
 
     // ---------- 7. Reset ----------
@@ -235,8 +237,8 @@
         timerBox.classList.remove("timer-warning");
         startTimer();
 
-        // Scroll back to the top of the quiz
-        window.scrollTo({ top: 0, behavior: "smooth" });
+        // Return keyboard focus to the quiz introduction.
+        document.getElementById("quiz-heading").focus();
     }
 
     // ---------- 8. Event Wiring ----------

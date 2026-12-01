@@ -8,6 +8,7 @@
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
 
     <header class="site-header">
         <div class="header-inner">
@@ -22,12 +23,12 @@
                 <li><a href="key-concepts.html">Key Concepts</a></li>
                 <li><a href="references.html">References</a></li>
                 <li><a href="quiz.html">Quiz</a></li>
-                <li><a href="about.html" class="active">About</a></li>
+                <li><a href="about.html" class="active" aria-current="page">About</a></li>
             </ul>
         </nav>
     </header>
 
-    <main class="content">
+    <main id="main-content" class="content" tabindex="-1">
 
         <section class="card profile">
             <h2>About the Author</h2>
@@ -65,6 +66,10 @@
                 user's score and pass/fail result, displays the correct answer for
                 every question, records time spent, and provides a full reset
                 option so users can retake the quiz.
+            </p>
+            <p>
+                Milestone 3 adds layouts for phones, tablets, and desktop screens. The research pages
+                cover warning signs, verification, and what to do after a suspicious message.
             </p>
         </section>
 

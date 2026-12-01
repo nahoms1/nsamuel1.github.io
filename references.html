@@ -8,6 +8,7 @@
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
 
     <header class="site-header">
         <div class="header-inner">
@@ -20,14 +21,14 @@
                 <li><a href="how-phishing-works.html">How Phishing Works</a></li>
                 <li><a href="defenses.html">Defenses</a></li>
                 <li><a href="key-concepts.html">Key Concepts</a></li>
-                <li><a href="references.html" class="active">References</a></li>
+                <li><a href="references.html" class="active" aria-current="page">References</a></li>
                 <li><a href="quiz.html">Quiz</a></li>
                 <li><a href="about.html">About</a></li>
             </ul>
         </nav>
     </header>
 
-    <main class="content">
+    <main id="main-content" class="content" tabindex="-1">
 
         <section class="card">
             <h2>References</h2>
@@ -37,15 +38,15 @@
                     <em>Phishing Guidance: Stopping the Attack Cycle at Phase One.</em>
                     <a href="https://www.cisa.gov/resources-tools/resources/phishing-guidance-stopping-attack-cycle-phase-one" target="_blank" rel="noopener">cisa.gov</a>
                 </li>
-                <li>
+                <li id="nist-authentication">
                     National Institute of Standards and Technology (NIST).
                     <em>SP 800-63B: Digital Identity Guidelines — Authentication and Lifecycle Management.</em>
-                    <a href="https://pages.nist.gov/800-63-3/sp800-63b.html" target="_blank" rel="noopener">nist.gov</a>
+                    <a href="https://pages.nist.gov/800-63-4/sp800-63b.html#phish" target="_blank" rel="noopener">nist.gov</a>
                 </li>
-                <li>
+                <li id="ftc-phishing">
                     Federal Trade Commission (FTC).
                     <em>How to Recognize and Avoid Phishing Scams.</em>
-                    <a href="https://consumer.ftc.gov/articles/how-recognize-and-avoid-phishing-scams" target="_blank" rel="noopener">ftc.gov</a>
+                    <a href="https://consumer.ftc.gov/articles/how-recognize-avoid-phishing-scams" target="_blank" rel="noopener">ftc.gov</a>
                 </li>
                 <li>
                     Verizon.

@@ -8,6 +8,7 @@
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
 
     <header class="site-header">
         <div class="header-inner">
@@ -18,7 +19,7 @@
             <ul>
                 <li><a href="index.html">Home</a></li>
                 <li><a href="how-phishing-works.html">How Phishing Works</a></li>
-                <li><a href="defenses.html" class="active">Defenses</a></li>
+                <li><a href="defenses.html" class="active" aria-current="page">Defenses</a></li>
                 <li><a href="key-concepts.html">Key Concepts</a></li>
                 <li><a href="references.html">References</a></li>
                 <li><a href="quiz.html">Quiz</a></li>
@@ -27,7 +28,7 @@
         </nav>
     </header>
 
-    <main class="content">
+    <main id="main-content" class="content" tabindex="-1">
 
         <section class="card">
             <h2>Layered Defense: No Single Control Is Enough</h2>
@@ -43,12 +44,12 @@
         <section class="card">
             <h2>Technical Controls</h2>
             <ul class="icon-list">
-                <li><strong>Email Authentication</strong> — SPF, DKIM, and DMARC verify that messages actually come from the domains they claim.</li>
+                <li><strong>Email Authentication</strong> — SPF checks authorized sending systems, DKIM verifies a domain signature, and DMARC checks alignment with the visible From domain. These controls help reduce direct domain spoofing.</li>
                 <li><strong>Email Filtering &amp; Gateways</strong> — Reputation checks, attachment sandboxing, and URL rewriting catch known and novel threats.</li>
-                <li><strong>Multi-Factor Authentication (MFA)</strong> — Even if credentials are stolen, a second factor blocks most account takeovers.</li>
-                <li><strong>Phishing-Resistant MFA</strong> — FIDO2 / WebAuthn security keys are not vulnerable to real-time phishing proxies.</li>
+                <li><strong>Multi-Factor Authentication (MFA)</strong> — A second factor reduces the risk of account takeover when a password is stolen. One-time codes and approval prompts can still be exposed to phishing.</li>
+                <li><strong>Phishing-Resistant MFA</strong> — FIDO2 / WebAuthn credentials are bound to the legitimate service. See <a href="references.html#nist-authentication">NIST authentication guidance</a> for how phishing resistance works.</li>
                 <li><strong>Endpoint Detection &amp; Response (EDR)</strong> — Detects post-click malware execution and lateral movement.</li>
-                <li><strong>DNS Filtering</strong> — Blocks look-alike domains before a browser ever loads them.</li>
+                <li><strong>DNS Filtering</strong> — Can block access to domains identified as malicious.</li>
             </ul>
         </section>
 
@@ -68,7 +69,7 @@
             <ol class="step-list">
                 <li>Unexpected urgency or threats of account loss.</li>
                 <li>Mismatched sender address or display name.</li>
-                <li>Links whose visible text differs from the real URL (hover to check).</li>
+                <li>Links whose address differs from the expected website. On a phone, use a trusted app or bookmark to visit the service directly.</li>
                 <li>Generic greetings ("Dear Customer") instead of your name.</li>
                 <li>Requests for credentials, gift cards, or wire transfers.</li>
                 <li>Unexpected attachments, especially .html, .zip, or macro-enabled Office files.</li>
@@ -78,23 +79,36 @@
 
         <section class="card">
             <h2>Defense Layers at a Glance</h2>
-            <table class="data-table">
-                <caption>What each layer stops</caption>
-                <thead>
-                    <tr>
-                        <th scope="col">Layer</th>
-                        <th scope="col">Primary Threat Stopped</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr><td>SPF / DKIM / DMARC</td><td>Direct domain spoofing</td></tr>
-                    <tr><td>Email Gateway Filtering</td><td>Known malicious attachments and links</td></tr>
-                    <tr><td>MFA</td><td>Credential theft via fake login pages</td></tr>
-                    <tr><td>Phishing-Resistant MFA</td><td>Real-time adversary-in-the-middle phishing</td></tr>
-                    <tr><td>Awareness Training</td><td>Novel social engineering that bypasses filters</td></tr>
-                    <tr><td>Reporting + IR</td><td>Reduces dwell time after a successful click</td></tr>
-                </tbody>
-            </table>
+            <!-- Wide tables scroll inside the card on small screens. -->
+            <div class="table-scroll" role="region" aria-labelledby="table-caption" tabindex="0">
+                <table class="data-table">
+                    <caption id="table-caption">Risks each layer helps reduce</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">Layer</th>
+                            <th scope="col">Risk Reduced</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>SPF / DKIM / DMARC</td><td>Direct domain spoofing</td></tr>
+                        <tr><td>Email Gateway Filtering</td><td>Known malicious attachments and links</td></tr>
+                        <tr><td>MFA</td><td>Account takeover using a stolen password</td></tr>
+                        <tr><td>Phishing-Resistant MFA</td><td>Real-time adversary-in-the-middle phishing</td></tr>
+                        <tr><td>Awareness Training</td><td>Novel social engineering that bypasses filters</td></tr>
+                        <tr><td>Reporting + IR</td><td>Reduces dwell time after a successful click</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="card">
+            <h2>What to Do After a Suspicious Message</h2>
+            <ol class="step-list">
+                <li><strong>Verify independently.</strong> For an invoice or payment change, call a known number from your records and follow your normal approval process.</li>
+                <li><strong>Report promptly.</strong> Use the report-phishing button or contact your IT team. Include what happened and whether you clicked, opened a file, or entered information.</li>
+                <li><strong>Act on possible account exposure.</strong> Contact IT for a work or school account. For a personal account, open the service through a trusted route, change the exposed password, and review active sessions.</li>
+            </ol>
+            <p>See the <a href="references.html#ftc-phishing">FTC phishing guide</a> for recovery resources and public reporting options.</p>
         </section>
 
     </main>

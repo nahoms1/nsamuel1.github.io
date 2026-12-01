@@ -8,6 +8,7 @@
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
 
     <header class="site-header">
         <div class="header-inner">
@@ -17,7 +18,7 @@
         <nav class="main-menu" aria-label="Main navigation">
             <ul>
                 <li><a href="index.html">Home</a></li>
-                <li><a href="how-phishing-works.html" class="active">How Phishing Works</a></li>
+                <li><a href="how-phishing-works.html" class="active" aria-current="page">How Phishing Works</a></li>
                 <li><a href="defenses.html">Defenses</a></li>
                 <li><a href="key-concepts.html">Key Concepts</a></li>
                 <li><a href="references.html">References</a></li>
@@ -27,7 +28,7 @@
         </nav>
     </header>
 
-    <main class="content">
+    <main id="main-content" class="content" tabindex="-1">
 
         <section class="card">
             <h2>The Anatomy of a Phishing Attack</h2>
@@ -64,37 +65,46 @@
 
         <section class="card">
             <h2>Common Phishing Variants</h2>
-            <table class="data-table">
-                <caption>Phishing types by delivery channel and target</caption>
-                <thead>
-                    <tr>
-                        <th scope="col">Variant</th>
-                        <th scope="col">Channel</th>
-                        <th scope="col">Typical Target</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr><td>Mass Phishing</td><td>Email</td><td>General public</td></tr>
-                    <tr><td>Spear Phishing</td><td>Email</td><td>Specific individual or role</td></tr>
-                    <tr><td>Whaling</td><td>Email</td><td>Executives / senior leadership</td></tr>
-                    <tr><td>Vishing</td><td>Voice call</td><td>Customers, employees</td></tr>
-                    <tr><td>Smishing</td><td>SMS / text</td><td>Mobile users</td></tr>
-                    <tr><td>Business Email Compromise</td><td>Email</td><td>Finance, HR, vendors</td></tr>
-                    <tr><td>Clone Phishing</td><td>Email</td><td>Anyone who received a real email</td></tr>
-                </tbody>
-            </table>
+            <!-- Wide tables scroll inside the card on small screens. -->
+            <div class="table-scroll" role="region" aria-labelledby="table-caption" tabindex="0">
+                <table class="data-table">
+                    <caption id="table-caption">Phishing types by delivery channel and target</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">Variant</th>
+                            <th scope="col">Channel</th>
+                            <th scope="col">Typical Target</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Mass Phishing</td><td>Email</td><td>General public</td></tr>
+                        <tr><td>Spear Phishing</td><td>Email</td><td>Specific individual or role</td></tr>
+                        <tr><td>Whaling</td><td>Email</td><td>Executives / senior leadership</td></tr>
+                        <tr><td>Vishing</td><td>Voice call</td><td>Customers, employees</td></tr>
+                        <tr><td>Smishing</td><td>SMS / text</td><td>Mobile users</td></tr>
+                        <tr><td>Business Email Compromise</td><td>Email</td><td>Finance, HR, vendors</td></tr>
+                        <tr><td>Clone Phishing</td><td>Email</td><td>Anyone who received a real email</td></tr>
+                    </tbody>
+                </table>
+            </div>
         </section>
 
         <section class="card">
             <h2>Annotated Example</h2>
             <p>
-                The image below shows common red flags in a phishing email.
+                An unexpected message, pressure to act quickly, and a request for sensitive information are warning signs. Verify the request through a website, app, or phone number you already trust.
             </p>
             <figure class="figure">
-                <img src="images/phishing-example.png"
-                     alt="Annotated screenshot of a phishing email highlighting a spoofed sender address, mismatched link, urgency language, and generic greeting.">
-                <figcaption>Figure 1. Common red flags in a phishing email.</figcaption>
+                <img src="images/phishing-warning-signs.svg" width="720" height="240"
+                     alt="Three warning signs: unexpected contact, pressure to act quickly, and requests for sensitive information.">
+                <figcaption>Figure 1. Warning signs to look for across email, texts, and calls.</figcaption>
             </figure>
+        </section>
+
+        <section class="card">
+            <h2>Why the Same Warning Signs Work Across Channels</h2>
+            <p>A text about a delivery, an email about an invoice, and a call about an account can all create pressure to respond before checking. Compare what the message asks you to do with what you expected to happen. If a delivery notice arrives, check your order through the retailer's app or website.</p>
+            <p>A familiar display name, a logo, or polished writing can make a message look legitimate. Check the request through an independent channel, especially when it involves money, passwords, or verification codes. See the <a href="references.html#ftc-phishing">FTC phishing guide</a> for examples and reporting steps.</p>
         </section>
 
     </main>
