@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 240" width="720" height="240">
+  <rect width="720" height="240" fill="#0d1117"/>
+  <g font-family="Arial, sans-serif" font-size="32">
+    <g fill="#58d3f7" font-weight="bold">
+      <text x="38" y="63">01</text>
+      <text x="38" y="132">02</text>
+      <text x="38" y="201">03</text>
+    </g>
+    <g fill="#e6edf3">
+      <text x="110" y="63">Unexpected contact</text>
+      <text x="110" y="132">Pressure to act quickly</text>
+      <text x="110" y="201">Requests for sensitive information</text>
+    </g>
+  </g>
+  <path d="M38 86H682M38 155H682" stroke="#30363d" fill="none"/>
+</svg>
